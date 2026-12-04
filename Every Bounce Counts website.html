@@ -1,0 +1,1165 @@
+<title>Every Bounce Counts</title>
+<style>
+:root{
+  --bg:#f1ece2;
+  --frame:#fffdf9;
+  --card:#ffffff;
+  --card-2:#faf5eb;
+  --ink:#221b14;
+  --ink-soft:#7d7365;
+  --line:#eee5d5;
+  --line-strong:#ddd0b8;
+  --accent:#e2603c;
+  --accent-soft:#fbe2d4;
+  --accent-ink:#5c2412;
+  --on-accent:#fff8f2;
+  --yellow:#f0ce3a;
+  --yellow-soft:#fbf1c7;
+  --yellow-ink:#5c4a06;
+  --green:#3f6b4f;
+  --green-soft:#e2ede4;
+  --ok:#3f8a5a;
+  --ok-soft:#e1f1e6;
+  --warn:#b97a0e;
+  --warn-soft:#fbf0d3;
+  --bad:#c44a3a;
+  --bad-soft:#fbe3df;
+  --shadow:0 18px 36px -22px rgba(34,27,20,.28);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12100d;
+    --frame:#1b1712;
+    --card:#211c16;
+    --card-2:#251f18;
+    --ink:#f3ece0;
+    --ink-soft:#a89c8a;
+    --line:#332b21;
+    --line-strong:#4a3f30;
+    --accent:#ef8460;
+    --accent-soft:#3a2419;
+    --accent-ink:#ffd9c4;
+    --on-accent:#2a140a;
+    --yellow:#f0ce3a;
+    --yellow-soft:#3a3213;
+    --yellow-ink:#f5e59a;
+    --green:#7fb894;
+    --green-soft:#1e2a21;
+    --ok:#7fc79a;
+    --ok-soft:#1c2c22;
+    --warn:#e8bd5a;
+    --warn-soft:#3a3213;
+    --bad:#ef8a7b;
+    --bad-soft:#3a1f1a;
+    --shadow:0 18px 36px -22px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12100d;
+  --frame:#1b1712;
+  --card:#211c16;
+  --card-2:#251f18;
+  --ink:#f3ece0;
+  --ink-soft:#a89c8a;
+  --line:#332b21;
+  --line-strong:#4a3f30;
+  --accent:#ef8460;
+  --accent-soft:#3a2419;
+  --accent-ink:#ffd9c4;
+  --on-accent:#2a140a;
+  --yellow:#f0ce3a;
+  --yellow-soft:#3a3213;
+  --yellow-ink:#f5e59a;
+  --green:#7fb894;
+  --green-soft:#1e2a21;
+  --ok:#7fc79a;
+  --ok-soft:#1c2c22;
+  --warn:#e8bd5a;
+  --warn-soft:#3a3213;
+  --bad:#ef8a7b;
+  --bad-soft:#3a1f1a;
+  --shadow:0 18px 36px -22px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Work Sans',system-ui,sans-serif;
+  line-height:1.6;
+  padding:20px 14px 48px;
+}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;text-wrap:balance;margin:0;}
+p{margin:0;}
+a{color:inherit;}
+img{max-width:100%;}
+button,input,select,textarea{font:inherit;color:inherit;}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;}
+
+.frame{
+  max-width:1040px;
+  margin-inline:auto;
+  background:var(--frame);
+  border-radius:32px;
+  box-shadow:var(--shadow);
+  padding:22px 22px 8px;
+  border:1px solid var(--line);
+}
+@media (max-width:560px){.frame{padding:16px 14px 8px;border-radius:24px;}}
+
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:6px 18px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand .ball{width:34px;height:34px;border-radius:50%;background:var(--yellow);position:relative;flex:none;box-shadow:inset 0 0 0 2px var(--yellow-ink);}
+.brand .ball i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--yellow-ink);}
+.brand .name{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.15;}
+.brand .name small{display:block;font-family:'Work Sans',sans-serif;font-weight:500;font-size:11.5px;color:var(--ink-soft);}
+.pillnav{display:flex;gap:6px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:5px;flex-wrap:wrap;}
+.pillnav a{text-decoration:none;font-size:13px;font-weight:500;color:var(--ink-soft);padding:8px 14px;border-radius:999px;}
+.pillnav a:hover{color:var(--ink);background:var(--card);}
+.mail-pill{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--frame);border-radius:999px;padding:9px 16px 9px 9px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;}
+.mail-pill .dot{width:26px;height:26px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;}
+.mail-pill svg{width:13px;height:13px;}
+
+/* hero */
+.hero-card{background:var(--card-2);border-radius:26px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;}
+@media (max-width:640px){.hero-card{grid-template-columns:1fr;padding:22px 20px;}}
+.hero-card h1{font-size:clamp(26px,4.4vw,38px);line-height:1.08;}
+.hero-card h1 span{color:var(--accent);}
+.hero-card p.lede{margin-top:10px;font-size:15.5px;color:var(--ink-soft);max-width:52ch;}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;min-height:44px;}
+.btn.primary{background:var(--accent);color:var(--on-accent);}
+.btn.primary:hover{filter:brightness(1.05);}
+.btn.dark{background:var(--ink);color:var(--frame);}
+.btn.ghost{border-color:var(--line-strong);color:var(--ink);background:var(--card);}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none;}
+.hero-badge{background:var(--card);border-radius:20px;padding:16px 20px;text-align:center;min-width:160px;border:1px solid var(--line);}
+.hero-badge .small{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+.hero-badge .day{font-family:'Fredoka',system-ui,sans-serif;font-size:32px;font-weight:600;color:var(--accent);line-height:1.15;margin-top:2px;}
+.hero-badge .label{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px;}
+@media (max-width:760px){.bento{grid-template-columns:repeat(2,1fr);}}
+.bento .cell{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;}
+.bento .cell .circ{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.bento .cell strong{display:block;font-family:'Fredoka',system-ui,sans-serif;font-size:20px;}
+.bento .cell span{font-size:12px;color:var(--ink-soft);}
+
+section{padding-block:26px;}
+section > .head{max-width:60ch;margin-bottom:18px;}
+section h2{font-size:clamp(21px,3.2vw,27px);margin-top:4px;}
+section .sub{margin-top:6px;font-size:14.5px;color:var(--ink-soft);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;}
+.card .circ{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;flex:none;}
+.card h3{font-size:16px;margin-bottom:6px;}
+.card p{color:var(--ink-soft);font-size:14px;}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start;}
+@media (max-width:820px){.book-grid{grid-template-columns:1fr;}}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.cal-head h3{font-size:20px;}
+.cal-nav{display:flex;gap:8px;}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--card-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);}
+.icon-btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent);}
+.icon-btn[disabled]{opacity:.35;cursor:not-allowed;}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.wk{margin-bottom:6px;}
+.wk span{text-align:center;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.day{min-height:44px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:500;border:1.5px solid transparent;background:transparent;color:var(--ink-soft);position:relative;}
+.day.blank{visibility:hidden;}
+.day.muted{opacity:.45;}
+.day.sat{cursor:pointer;background:var(--card-2);color:var(--ink);font-weight:600;border-color:var(--line);}
+.day.sat:hover{border-color:var(--accent);}
+.day.sat i{width:6px;height:6px;border-radius:50%;display:block;}
+.day.sat.open i{background:var(--ok);}
+.day.sat.few i{background:var(--warn);}
+.day.sat.full i,.day.sat.closed i{background:var(--bad);}
+.day.sat.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+.day.sat.sel i{background:var(--on-accent);}
+.day.today{box-shadow:inset 0 0 0 2px var(--yellow);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-soft);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.legend i{width:8px;height:8px;border-radius:50%;display:block;}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:16px;}
+.panel .when{font-family:'Fredoka',system-ui,sans-serif;font-size:22px;font-weight:600;line-height:1.2;}
+.panel .meta{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-soft);}
+.panel .meta div{display:flex;gap:8px;align-items:center;}
+.panel .meta svg{flex:none;color:var(--accent);}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;}
+.pill.open{background:var(--ok-soft);color:var(--ok);}
+.pill.few{background:var(--warn-soft);color:var(--warn);}
+.pill.full,.pill.closed{background:var(--bad-soft);color:var(--bad);}
+.meter{height:8px;border-radius:999px;background:var(--line);overflow:hidden;}
+.meter b{display:block;height:100%;background:var(--accent);border-radius:999px;}
+.spots-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;}
+.spots-row strong{font-family:'Fredoka',system-ui,sans-serif;font-size:18px;}
+.courts{display:flex;flex-direction:column;gap:8px;}
+.court{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;}
+.court .dots{display:flex;gap:6px;}
+.court .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-strong);display:block;}
+.court .dots i.taken{background:var(--accent);border-color:var(--accent);}
+.court .dots i.off{background:var(--line);border-color:var(--line);}
+.court span.free{color:var(--ink-soft);font-size:12px;white-space:nowrap;}
+.note{font-size:12.5px;color:var(--ink-soft);}
+
+/* registration */
+.reg{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:16px;}
+@media (max-width:560px){.reg{padding:18px 16px;}}
+.reg-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:18px;}
+.reg-top h3{font-size:22px;}
+.reg-top p{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px;}
+.step{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.step b{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:12.5px;flex:none;background:var(--card-2);}
+.step.current{color:var(--ink);}
+.step.current b{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.step.done b{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);}
+@media (max-width:560px){.step .lab{display:none;}.step.current .lab{display:inline;}.steps{grid-template-columns:auto auto auto 1fr;}}
+.stephead{font-size:18px;margin-bottom:4px;}
+.stephead:focus{outline:none;}
+.stepsub{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;max-width:62ch;}
+.fields{display:flex;flex-direction:column;gap:16px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:560px){.row2{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0;}
+.field label,.field legend{font-size:13px;font-weight:600;padding:0;}
+.field label.choice{font-size:14px;font-weight:400;}
+.field .opt-tag{font-weight:400;color:var(--ink-soft);}
+.field .hint{font-size:12px;color:var(--ink-soft);}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--card);min-height:44px;}
+textarea{min-height:84px;resize:vertical;}
+input::placeholder,textarea::placeholder{color:var(--ink-soft);opacity:.8;}
+[aria-invalid=true]{border-color:var(--bad)!important;}
+.err{font-size:12.5px;color:var(--bad);font-weight:500;}
+.choices{display:flex;flex-direction:column;gap:8px;}
+.choices.inline{flex-direction:row;flex-wrap:wrap;}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--card);cursor:pointer;font-size:14px;line-height:1.45;}
+.choice input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none;}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+.section-label{font-family:'Fredoka',system-ui,sans-serif;font-size:15px;font-weight:600;margin-top:6px;padding-top:16px;border-top:1px dashed var(--line-strong);}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.actions .right{display:flex;gap:10px;margin-left:auto;}
+
+/* confirmation */
+.confirm{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin-top:16px;}
+.confirm .check{width:48px;height:48px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.confirm h3{font-size:24px;}
+.confirm .ref{display:inline-block;margin-top:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;}
+.confirm .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+@media (max-width:640px){.confirm .facts{grid-template-columns:1fr;}}
+.confirm .facts div{background:var(--card-2);border-radius:14px;padding:12px 14px;font-size:13.5px;}
+.confirm .facts small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.final{margin-top:18px;border-radius:18px;background:var(--yellow-soft);color:var(--yellow-ink);padding:16px 18px;font-size:14px;}
+.final strong{display:block;font-size:15px;margin-bottom:2px;}
+.summary{width:100%;margin-top:14px;min-height:180px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.5;}
+.confirm .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:12px;}
+.tstep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;}
+@media (max-width:560px){.tstep{grid-template-columns:1fr;}}
+.tstep .time{background:var(--card-2);border-radius:14px;padding:10px 8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--accent);line-height:1.3;}
+.tstep h3{font-size:16.5px;}
+.tstep p{color:var(--ink-soft);font-size:14px;margin-top:5px;}
+.tstep .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.tstep .tags span{font-size:11px;font-weight:600;background:var(--yellow-soft);color:var(--yellow-ink);padding:4px 9px;border-radius:999px;}
+
+.approach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+@media (max-width:700px){.approach-grid{grid-template-columns:1fr;}}
+.approach-card{background:var(--card-2);border-radius:20px;padding:20px;display:flex;gap:14px;}
+.approach-card .circ{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex:none;}
+.approach-card h3{font-size:15.5px;margin-bottom:5px;}
+.approach-card p{font-size:13.5px;color:var(--ink-soft);}
+
+.why-grid,.involve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media (max-width:760px){.why-grid,.involve-grid{grid-template-columns:1fr;}}
+
+.copy-row{display:flex;align-items:center;gap:10px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:10px;flex-wrap:wrap;}
+.copy-row code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere;}
+.copy-btn{margin-left:auto;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer;flex:none;min-height:34px;}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+footer{padding-block:24px 20px;border-top:1px solid var(--line);margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);}
+@media (prefers-reduced-motion: no-preference){
+  .meter b{transition:width .3s ease;}
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+
+<div class="frame">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="ball" aria-hidden="true">
+        <i style="top:7px;left:10px;"></i><i style="top:7px;left:19px;"></i>
+        <i style="top:15px;left:6px;"></i><i style="top:15px;left:15px;"></i><i style="top:15px;left:24px;"></i>
+        <i style="top:23px;left:10px;"></i><i style="top:23px;left:19px;"></i>
+      </span>
+      <div class="name">Every Bounce Counts<small>Adaptive pickleball</small></div>
+    </div>
+    <nav class="pillnav" aria-label="Page sections">
+      <a href="#book">Book a session</a>
+      <a href="#session-flow">A session</a>
+      <a href="#approach">Our approach</a>
+      <a href="#involved">Get involved</a>
+    </nav>
+    <a class="mail-pill" href="#involved">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff8f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>
+      Contact
+    </a>
+  </div>
+
+  <div class="hero-card">
+    <div>
+      <p class="eyebrow">Free · outdoor · autistic teens & their families</p>
+      <h1>Hey — ready to<br><span>bounce with us?</span></h1>
+      <p class="lede">A free pickleball program built around how autistic teens actually play best. One sport, a routine that never changes, and volunteers trained to follow each kid's lead instead of steering it.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#book">Book a Saturday</a>
+        <a class="btn ghost" href="#approach">How we work with kids</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="small" id="heroSmall">Next session</div>
+      <div class="day" id="heroDate">Saturday</div>
+      <div class="label">10:00 AM · Riverstone Courts</div>
+    </div>
+  </div>
+
+  <div class="bento">
+    <div class="cell">
+      <div class="circ" style="background:var(--accent-soft);color:var(--accent-ink);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <strong>1 sport</strong>
+      <span>played deeply, not spread thin</span>
+    </div>
+    <div class="cell">
+      <div class="circ" style="background:var(--yellow-soft);color:var(--yellow-ink);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M3 12h18"/></svg>
+      </div>
+      <strong id="capStat">8 spots</strong>
+      <span id="capSub">open every Saturday at 10 AM</span>
+    </div>
+    <div class="cell">
+      <div class="circ" style="background:var(--green-soft);color:var(--green);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <strong>$0</strong>
+      <span>cost to every family, every week</span>
+    </div>
+    <div class="cell">
+      <div class="circ" style="background:var(--accent-soft);color:var(--accent-ink);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 11l7-7 7 7"/></svg>
+      </div>
+      <strong>Same buddy</strong>
+      <span>one volunteer, every session</span>
+    </div>
+  </div>
+
+  <section id="book">
+    <div class="head">
+      <p class="eyebrow">Book a session</p>
+      <h2>Pick a Saturday, then tell us about your teen.</h2>
+      <p class="sub">Sessions start December 19 and run every Saturday, 10:00 to 11:30 AM, at the Riverstone Pickleball Courts. Choose a date, check how many spots are open, and fill out a short registration so your teen's buddy knows how to support them from the first minute.</p>
+    </div>
+
+    <div class="book-grid">
+      <div class="cal">
+        <div class="cal-head">
+          <h3 id="calTitle">Month</h3>
+          <div class="cal-nav">
+            <button type="button" class="icon-btn" id="prevMonth" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="icon-btn" id="nextMonth" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="wk" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="grid" id="calGrid" role="group" aria-label="Saturdays you can book"></div>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>Open</span>
+          <span><i style="background:var(--warn)"></i>A few spots left</span>
+          <span><i style="background:var(--bad)"></i>Full or closed</span>
+        </div>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <div>
+          <span class="pill open" id="selPill">Open</span>
+          <div class="when" id="selDate" style="margin-top:10px;">Saturday</div>
+        </div>
+        <div class="meta">
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>10:00 – 11:30 AM</span></div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Riverstone Pickleball Courts</span></div>
+        </div>
+        <div>
+          <div class="spots-row"><span id="spotsLabel">Spots left</span><strong id="spotsNum">12</strong></div>
+          <div class="meter" style="margin-top:8px;" aria-hidden="true"><b id="spotsBar" style="width:0%"></b></div>
+        </div>
+        <div class="courts" id="courts"></div>
+        <button type="button" class="btn primary" id="reserveBtn">Reserve a spot</button>
+        <p class="note" id="panelNote">Free for every family. One registration per teen.</p>
+      </div>
+    </div>
+
+    <div class="reg" id="reg" hidden>
+      <div class="reg-top">
+        <div>
+          <h3>Registration</h3>
+          <p id="regFor">Booking for a Saturday</p>
+        </div>
+        <button type="button" class="btn ghost" id="closeReg">Close</button>
+      </div>
+
+      <div class="steps" id="steps" aria-label="Registration progress">
+        <div class="step current" data-step="1"><b>1</b><span class="lab">Your teen</span></div>
+        <div class="step" data-step="2"><b>2</b><span class="lab">Family</span></div>
+        <div class="step" data-step="3"><b>3</b><span class="lab">Support & health</span></div>
+        <div class="step" data-step="4"><b>4</b><span class="lab">Consent</span></div>
+      </div>
+
+      <form id="regForm" novalidate autocomplete="on">
+
+        <div id="step1" data-panel="1">
+          <h4 class="stephead" tabindex="-1" style="margin-top:0;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;">About your teen</h4>
+          <p class="stepsub">Skip anything you are not sure about yet. Fields marked optional can stay blank.</p>
+          <div class="fields">
+            <div class="row2">
+              <div class="field"><label for="pFirst">First name</label><input type="text" id="pFirst" data-req autocomplete="off"><p class="err" hidden></p></div>
+              <div class="field"><label for="pLast">Last name</label><input type="text" id="pLast" data-req autocomplete="off"><p class="err" hidden></p></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="pPref">Preferred name <span class="opt-tag">(optional)</span></label><input type="text" id="pPref" autocomplete="off"></div>
+              <div class="field"><label for="pDob">Date of birth</label><input type="date" id="pDob" data-req data-kind="dob" autocomplete="off"><p class="err" hidden></p></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="pSchool">Grade and school</label><input type="text" id="pSchool" data-req placeholder="e.g. 9th grade, Example High" autocomplete="off"><p class="err" hidden></p></div>
+              <div class="field"><label for="pPron">Pronouns <span class="opt-tag">(optional)</span></label><input type="text" id="pPron" autocomplete="off"></div>
+            </div>
+            <fieldset class="field" data-radio="played">
+              <legend>Has your teen played pickleball before?</legend>
+              <div class="choices inline">
+                <label class="choice"><input type="radio" name="played" value="Never played"> Never played</label>
+                <label class="choice"><input type="radio" name="played" value="A little"> A little</label>
+                <label class="choice"><input type="radio" name="played" value="Plays regularly"> Plays regularly</label>
+              </div>
+              <p class="err" hidden></p>
+            </fieldset>
+          </div>
+        </div>
+
+        <div id="step2" data-panel="2" hidden>
+          <h4 class="stephead" tabindex="-1" style="margin-top:0;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;">Family and emergency contact</h4>
+          <p class="stepsub">We use this only to confirm your booking and reach you during a session.</p>
+          <div class="fields">
+            <div class="row2">
+              <div class="field"><label for="gName">Parent or guardian full name</label><input type="text" id="gName" data-req autocomplete="name"><p class="err" hidden></p></div>
+              <div class="field"><label for="gRel">Relationship to your teen</label><input type="text" id="gRel" data-req placeholder="e.g. Mother, Guardian" autocomplete="off"><p class="err" hidden></p></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="gPhone">Phone number</label><input type="tel" id="gPhone" data-req data-kind="phone" autocomplete="tel"><p class="err" hidden></p></div>
+              <div class="field"><label for="gEmail">Email address</label><input type="email" id="gEmail" data-req data-kind="email" autocomplete="email"><p class="err" hidden></p></div>
+            </div>
+            <fieldset class="field" data-radio="stay">
+              <legend>Will a parent or guardian stay on site during the session?</legend>
+              <div class="choices inline">
+                <label class="choice"><input type="radio" name="stay" value="Yes, staying on site"> Yes, staying on site</label>
+                <label class="choice"><input type="radio" name="stay" value="No, dropping off"> No, dropping off</label>
+                <label class="choice"><input type="radio" name="stay" value="Not sure yet"> Not sure yet</label>
+              </div>
+              <p class="err" hidden></p>
+            </fieldset>
+            <div class="row2">
+              <div class="field"><label for="eName">Emergency contact name <span class="opt-tag">(if different)</span></label><input type="text" id="eName" autocomplete="off"></div>
+              <div class="field"><label for="ePhone">Emergency contact phone</label><input type="tel" id="ePhone" data-kind="phone-opt" autocomplete="off"><p class="err" hidden></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="step3" data-panel="3" hidden>
+          <h4 class="stephead" tabindex="-1" style="margin-top:0;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;">Support and health</h4>
+          <p class="stepsub">This is the most useful page for your teen's buddy. There are no wrong answers, and every field here is optional except how your teen communicates.</p>
+          <div class="fields">
+            <fieldset class="field" data-group="comm">
+              <legend>How does your teen prefer to communicate?</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="comm" value="Spoken language"> Spoken language</label>
+                <label class="choice"><input type="checkbox" name="comm" value="AAC device or app"> AAC device or app</label>
+                <label class="choice"><input type="checkbox" name="comm" value="Gestures or pointing"> Gestures or pointing</label>
+                <label class="choice"><input type="checkbox" name="comm" value="Sign language"> Sign language</label>
+                <label class="choice"><input type="checkbox" name="comm" value="A mix (described below)"> A mix, described below</label>
+              </div>
+              <p class="err" hidden></p>
+            </fieldset>
+            <div class="field"><label for="sComm">Anything else about how your teen communicates <span class="opt-tag">(optional)</span></label><textarea id="sComm"></textarea></div>
+            <div class="field"><label for="sSens">Sensory sensitivities <span class="opt-tag">(optional)</span></label><textarea id="sSens" placeholder="Sound, touch, crowding, textures, bright sun, and so on"></textarea></div>
+            <div class="field"><label for="sTrig">Situations that tend to cause overwhelm <span class="opt-tag">(optional)</span></label><textarea id="sTrig"></textarea></div>
+            <div class="field"><label for="sCalm">What helps your teen calm down or reset <span class="opt-tag">(optional)</span></label><textarea id="sCalm"></textarea></div>
+            <div class="field"><label for="sComf">Anything that helps your teen feel comfortable in a new place <span class="opt-tag">(optional)</span></label><textarea id="sComf"></textarea></div>
+
+            <div class="section-label">Medical information <span class="opt-tag" style="font-family:'Work Sans',sans-serif;font-weight:400;font-size:13px;color:var(--ink-soft);">(all optional)</span></div>
+            <div class="row2">
+              <div class="field"><label for="mAll">Allergies</label><textarea id="mAll" placeholder="Food, environmental, medication"></textarea></div>
+              <div class="field"><label for="mCon">Medical conditions we should know about</label><textarea id="mCon"></textarea></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="mMed">Current medications</label><textarea id="mMed" placeholder="Include any that may need to be given on site"></textarea></div>
+              <div class="field"><label for="mSei">Seizure history or other precautions</label><textarea id="mSei"></textarea></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="mPhy">Physical limitations affecting movement or play</label><textarea id="mPhy"></textarea></div>
+              <div class="field"><label for="mHos">Preferred hospital or urgent care</label><textarea id="mHos"></textarea></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="step4" data-panel="4" hidden>
+          <h4 class="stephead" tabindex="-1" style="margin-top:0;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;">Consent</h4>
+          <p class="stepsub">Please read and check each required item. A signed waiver may also be needed at check-in, depending on the venue. We will share details before your first session.</p>
+          <div class="fields">
+            <div class="field"><label class="choice"><input type="checkbox" id="c1" data-req> <span>I give permission for my teen to take part in Every Bounce Counts pickleball sessions, including physical activity outdoors.</span></label><p class="err" hidden></p></div>
+            <div class="field"><label class="choice"><input type="checkbox" id="c2" data-req> <span>I understand this program is run by student volunteers and does not provide medical or clinical care.</span></label><p class="err" hidden></p></div>
+            <div class="field"><label class="choice"><input type="checkbox" id="c3" data-req> <span>I authorize Every Bounce Counts volunteers to seek emergency medical treatment for my teen if I cannot be reached.</span></label><p class="err" hidden></p></div>
+            <fieldset class="field" data-radio="photo">
+              <legend>Photos and video</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="photo" value="Yes, photos and video may be used on the website and social media"> Yes, photos and video of my teen may be used on the website and social media.</label>
+                <label class="choice"><input type="radio" name="photo" value="No, do not use photos or video publicly"> No, please do not use photos or video of my teen publicly.</label>
+              </div>
+              <p class="err" hidden></p>
+            </fieldset>
+            <div class="row2">
+              <div class="field"><label for="sig">Type your full name as your signature</label><input type="text" id="sig" data-req autocomplete="off"><p class="err" hidden></p></div>
+              <div class="field"><label for="sigDate">Date</label><input type="text" id="sigDate" readonly></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" id="backBtn" hidden>Back</button>
+          <div class="right">
+            <button type="button" class="btn primary" id="nextBtn">Continue</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="confirm" id="done" hidden>
+      <div class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3 tabindex="-1" id="doneHead">Thank you for registering</h3>
+      <span class="ref" id="doneRef">EBC-0000</span>
+      <div class="facts">
+        <div><small>When</small><span id="doneWhen"></span></div>
+        <div><small>Where</small>Riverstone Pickleball Courts</div>
+        <div><small>Teen</small><span id="doneName"></span></div>
+      </div>
+      <div class="final" id="sendStatus" role="status" aria-live="polite">
+        <strong id="sendHead">Sending your registration...</strong>
+        <span id="sendBody">One moment.</span>
+      </div>
+      <div class="row-actions">
+        <a class="btn primary" id="mailLink" href="#">Open in my email app</a>
+        <button type="button" class="btn ghost" id="copySummary">Copy registration</button>
+        <button type="button" class="btn ghost" id="again">Book another session</button>
+      </div>
+      <textarea class="summary" id="summary" readonly aria-label="Registration text to email"></textarea>
+    </div>
+  </section>
+
+  <section id="session-flow">
+    <div class="head">
+      <p class="eyebrow">What a session actually looks like</p>
+      <h2>90 minutes, same shape every Saturday</h2>
+    </div>
+    <div class="timeline">
+      <div class="tstep">
+        <div class="time">0–10<br>MIN</div>
+        <div>
+          <h3>Check-in & visual schedule</h3>
+          <p>Each family is greeted by name at a check-in table with a picture board showing today's stops in order. Kids pick up their paddle and meet their buddy for the day, the same one as last week whenever possible.</p>
+          <div class="tags"><span>Predictable routine</span><span>Same buddy</span></div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="time">10–20<br>MIN</div>
+        <div>
+          <h3>Warm-up circle</h3>
+          <p>Light stretching and paddle-in-hand familiarization: bouncing the ball and getting a feel for the grip. No pressure to perform, just getting comfortable with the equipment before anything is asked of them.</p>
+          <div class="tags"><span>Low stakes</span></div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="time">20–40<br>MIN</div>
+        <div>
+          <h3>Skill stations</h3>
+          <p>Three stations run at once (wall hits, toss-and-catch, and target drills) and kids rotate on their own timeline. A buddy stays with each kid rather than the kid rotating to a new adult every few minutes.</p>
+          <div class="tags"><span>Self-paced</span><span>One skill at a time</span></div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="time">40–60<br>MIN</div>
+        <div>
+          <h3>Buddy rally</h3>
+          <p>One-on-one rallying across half a court with the same volunteer. No score and no serve rotation to track, just keeping the ball going and building real technique over consecutive weeks.</p>
+          <div class="tags"><span>Consistent pairing</span></div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="time">60–75<br>MIN</div>
+        <div>
+          <h3>Mini games, always optional</h3>
+          <p>A simplified 2v2 with relaxed serve rules, open to any kid who wants in. Kids who would rather keep rallying with their buddy, or sit this one out, do exactly that.</p>
+          <div class="tags"><span>Opt-in only</span></div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="time">75–90<br>MIN</div>
+        <div>
+          <h3>Quiet corner & wind-down</h3>
+          <p>Shade, a mat, and noise-reducing headphones are set up all session, and everyone gathers there to close with a quick "how did today feel" check on the visual scale, then water and a snack before pickup.</p>
+          <div class="tags"><span>Sensory reset</span><span>Always available</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="head">
+      <p class="eyebrow">Our approach</p>
+      <h2>How we actually work with autistic kids</h2>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-card">
+        <div class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
+        <div><h3>Trained volunteers, every session</h3><p>Every buddy completes a short training before their first week: recognizing sensory overload, the difference between a meltdown and a tantrum, and how to read a kid who communicates non-verbally.</p></div>
+      </div>
+      <div class="approach-card">
+        <div class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></div>
+        <div><h3>Follow the kid, don't direct them</h3><p>Nobody is assigned to a station. A buddy offers a drill, a rally, or the quiet corner and lets the kid choose, including choosing to sit out.</p></div>
+      </div>
+      <div class="approach-card">
+        <div class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg></div>
+        <div><h3>The same order, every week</h3><p>Check-in, warm-up, drills, rally, optional mini-game, quiet corner, always in that order, so the routine itself is a source of calm.</p></div>
+      </div>
+      <div class="approach-card">
+        <div class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><h3>Every communication style works here</h3><p>Spoken words, AAC devices, gestures, or pointing at the visual schedule. Buddies learn how each kid prefers to communicate and use that, not a default script.</p></div>
+      </div>
+      <div class="approach-card">
+        <div class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><h3>Specific praise, not generic cheering</h3><p>"That rally went four hits" lands better than "good job." It tells a kid exactly what worked, so they can do it again.</p></div>
+      </div>
+      <div class="approach-card">
+        <div class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 21c4.97-4.03 8-7.1 8-10.5A5.5 5.5 0 0012 5a5.5 5.5 0 00-8 5.5C4 13.9 7.03 16.97 12 21z"/></svg></div>
+        <div><h3>A two-minute parent check-in</h3><p>Before a kid heads out, their buddy tells a parent one specific thing that went well that day. A real note, not a form.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="head">
+      <p class="eyebrow">Why pickleball</p>
+      <h2>The sport does a lot of the accommodating for us.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="card">
+        <div class="circ" style="background:var(--accent-soft);color:var(--accent-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-10 10-6-6z"/></svg>
+        </div>
+        <h3>Underhand serve</h3>
+        <p>Every serve starts below the waist. One motor pattern to teach, not a dozen, so kids get to a real rally faster.</p>
+      </div>
+      <div class="card">
+        <div class="circ" style="background:var(--yellow-soft);color:var(--yellow-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        </div>
+        <h3>Slower ball</h3>
+        <p>A perforated plastic ball moves far slower than a tennis or volleyball. More time to see it coming, fewer startles.</p>
+      </div>
+      <div class="card">
+        <div class="circ" style="background:var(--green-soft);color:var(--green);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Small court</h3>
+        <p>A pickleball court is a third the size of a tennis court. It is easy to hold in view and easy to keep the group together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="involved">
+    <div class="head">
+      <p class="eyebrow">Get involved</p>
+      <h2>Three ways in.</h2>
+    </div>
+    <div class="involve-grid">
+      <div class="card">
+        <div class="circ" style="background:var(--accent-soft);color:var(--accent-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 21a8 8 0 10-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Bring your family</h3>
+        <p>Every session is free and open to autistic teens and their families. No pickleball experience needed. We start everyone at the paddle.</p>
+      </div>
+      <div class="card">
+        <div class="circ" style="background:var(--yellow-soft);color:var(--yellow-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Volunteer as a buddy</h3>
+        <p>High schoolers and middle schoolers can join as trained rally partners once our first sessions are running. Email us to get on the list.</p>
+      </div>
+      <div class="card">
+        <div class="circ" style="background:var(--green-soft);color:var(--green);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Partner with us</h3>
+        <p>Autism centers, courts, and local businesses: we are looking for venues and sponsors to help keep every session free.</p>
+      </div>
+    </div>
+    <div class="copy-row">
+      <span class="eyebrow" style="color:var(--ink-soft);">Email</span>
+      <code id="email-text">everybouncecounts123@gmail.com</code>
+      <button type="button" class="copy-btn" id="copyEmail">Copy</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>Every Bounce Counts, free adaptive pickleball</span>
+    <span>www.everybouncecounts.com</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var CAPACITY = 8;
+  var COURTS = 1;
+  var PER_COURT = CAPACITY / COURTS;
+  var BOOKED = {};
+  var CLOSED = {};
+  var TIME = '10:00 – 11:30 AM';
+  var PLACE = 'Riverstone Pickleball Courts';
+  var EMAIL = 'everybouncecounts123@gmail.com';
+  var START = new Date(2026, 11, 19);
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function key(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fmtLong(d){ return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  function fmtShort(d){ return MON3[d.getMonth()] + ' ' + d.getDate(); }
+  function scrollTo(el){ if(el && el.scrollIntoView){ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); } }
+
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var earliest = today < START ? new Date(START) : new Date(today);
+  var minMonth = new Date(earliest.getFullYear(), earliest.getMonth(), 1);
+  var maxMonth = new Date(earliest.getFullYear(), earliest.getMonth() + 5, 1);
+  var view = new Date(minMonth);
+  var selected = null;
+
+  function status(d){
+    var k = key(d);
+    if(CLOSED[k]){ return {s:'closed', left:0, note:CLOSED[k]}; }
+    var left = CAPACITY - (BOOKED[k] || 0);
+    if(left <= 0){ return {s:'full', left:0}; }
+    if(left <= Math.max(1, Math.floor(CAPACITY / 4))){ return {s:'few', left:left}; }
+    return {s:'open', left:left};
+  }
+  function statusLabel(st){
+    if(st.s === 'closed'){ return 'No session'; }
+    if(st.s === 'full'){ return 'Full'; }
+    if(st.s === 'few'){ return 'A few spots left'; }
+    return 'Open';
+  }
+
+  function firstSaturday(){
+    var d = new Date(earliest);
+    d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+    return d;
+  }
+  (function pickInitial(){
+    var d = firstSaturday();
+    var fallback = new Date(d);
+    for(var i = 0; i < 20; i++){
+      var st = status(d);
+      if(st.s === 'open' || st.s === 'few'){ selected = new Date(d); return; }
+      d.setDate(d.getDate() + 7);
+    }
+    selected = fallback;
+  })();
+  view = new Date(selected.getFullYear(), selected.getMonth(), 1);
+
+  function renderCal(){
+    $('calTitle').textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+    var grid = $('calGrid');
+    grid.textContent = '';
+    var first = new Date(view.getFullYear(), view.getMonth(), 1);
+    var lead = first.getDay();
+    var total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    var i, n, el;
+    for(i = 0; i < lead; i++){
+      el = document.createElement('span');
+      el.className = 'day blank';
+      grid.appendChild(el);
+    }
+    for(n = 1; n <= total; n++){
+      var d = new Date(view.getFullYear(), view.getMonth(), n);
+      var isToday = d.getTime() === today.getTime();
+      if(d.getDay() === 6 && d >= earliest){
+        var st = status(d);
+        var isSel = selected && key(selected) === key(d);
+        el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'day sat ' + st.s + (isSel ? ' sel' : '') + (isToday ? ' today' : '');
+        el.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        el.setAttribute('aria-label', fmtLong(d) + ', ' + statusLabel(st));
+        el.appendChild(document.createTextNode(String(n)));
+        el.appendChild(document.createElement('i'));
+        (function(dd){ el.addEventListener('click', function(){ selectDate(dd); }); })(d);
+      } else {
+        el = document.createElement('span');
+        el.className = 'day muted' + (isToday ? ' today' : '');
+        el.textContent = String(n);
+      }
+      grid.appendChild(el);
+    }
+    $('prevMonth').disabled = view.getTime() <= minMonth.getTime();
+    $('nextMonth').disabled = view.getTime() >= maxMonth.getTime();
+  }
+
+  function renderPanel(){
+    var st = status(selected);
+    var k = key(selected);
+    var booked = Math.min(CAPACITY, BOOKED[k] || 0);
+    var pill = $('selPill');
+    pill.className = 'pill ' + st.s;
+    pill.textContent = statusLabel(st);
+    $('selDate').textContent = fmtLong(selected);
+    $('heroDate').textContent = fmtShort(firstUpcoming());
+    $('heroSmall').textContent = today < START ? 'First session' : 'Next session';
+    if(st.s === 'closed'){
+      $('spotsLabel').textContent = 'No session this day';
+      $('spotsNum').textContent = '–';
+      $('spotsBar').style.width = '0%';
+    } else {
+      $('spotsLabel').textContent = 'Spots left of ' + CAPACITY;
+      $('spotsNum').textContent = String(st.left);
+      $('spotsBar').style.width = Math.round(booked / CAPACITY * 100) + '%';
+    }
+    var cw = $('courts');
+    cw.textContent = '';
+    for(var c = 0; c < COURTS; c++){
+      var row = document.createElement('div');
+      row.className = 'court';
+      var lab = document.createElement('span');
+      lab.textContent = COURTS === 1 ? 'Spots' : 'Group ' + (c + 1);
+      var dots = document.createElement('div');
+      dots.className = 'dots';
+      var takenHere = 0;
+      for(var s = 0; s < PER_COURT; s++){
+        var dot = document.createElement('i');
+        if(st.s === 'closed'){ dot.className = 'off'; }
+        else if(c * PER_COURT + s < booked){ dot.className = 'taken'; takenHere++; }
+        dots.appendChild(dot);
+      }
+      var free = document.createElement('span');
+      free.className = 'free';
+      free.textContent = st.s === 'closed' ? 'Closed' : (PER_COURT - takenHere) + ' open';
+      row.appendChild(lab);
+      row.appendChild(dots);
+      row.appendChild(free);
+      cw.appendChild(row);
+    }
+    var btn = $('reserveBtn');
+    var note = $('panelNote');
+    if(st.s === 'closed' || st.s === 'full'){
+      btn.disabled = true;
+      btn.textContent = st.s === 'closed' ? 'No session this day' : 'This session is full';
+      note.textContent = st.s === 'closed'
+        ? (st.note ? st.note + '. Pick another Saturday.' : 'Pick another Saturday.')
+        : 'Email ' + EMAIL + ' to join the waitlist.';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Reserve a spot';
+      note.textContent = 'Free for every family. One registration per teen.';
+    }
+    $('regFor').textContent = 'Booking for ' + fmtLong(selected) + ', ' + TIME;
+  }
+
+  function firstUpcoming(){
+    var d = firstSaturday();
+    for(var i = 0; i < 20; i++){
+      var st = status(d);
+      if(st.s === 'open' || st.s === 'few'){ return d; }
+      d.setDate(d.getDate() + 7);
+    }
+    return firstSaturday();
+  }
+
+  function selectDate(d){
+    selected = new Date(d);
+    renderCal();
+    renderPanel();
+    var st = status(selected);
+    if((st.s === 'closed' || st.s === 'full') && !$('reg').hidden){ $('reg').hidden = true; }
+  }
+
+  $('prevMonth').addEventListener('click', function(){
+    var p = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    if(p >= minMonth){ view = p; renderCal(); }
+  });
+  $('nextMonth').addEventListener('click', function(){
+    var nx = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    if(nx <= maxMonth){ view = nx; renderCal(); }
+  });
+
+  /* registration */
+  var cur = 1;
+  var STEPS = 4;
+  function showStep(n, focus){
+    cur = n;
+    for(var i = 1; i <= STEPS; i++){
+      $('step' + i).hidden = (i !== n);
+    }
+    var items = document.querySelectorAll('#steps .step');
+    Array.prototype.forEach.call(items, function(it){
+      var i = parseInt(it.getAttribute('data-step'), 10);
+      it.className = 'step' + (i === n ? ' current' : '') + (i < n ? ' done' : '');
+      var b = it.querySelector('b');
+      b.textContent = i < n ? '✓' : String(i);
+    });
+    $('backBtn').hidden = (n === 1);
+    $('nextBtn').textContent = n === STEPS ? 'Finish registration' : 'Continue';
+    if(focus){
+      var h = $('step' + n).querySelector('.stephead');
+      if(h){ h.focus(); }
+      scrollTo($('reg'));
+    }
+  }
+
+  function fieldOf(el){ return el.closest('.field'); }
+  function setErr(el, msg){
+    var f = fieldOf(el);
+    if(!f){ return; }
+    var e = f.querySelector('.err');
+    if(e){ e.textContent = msg; e.hidden = !msg; }
+    if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'){
+      if(msg){ el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
+    }
+  }
+  function checkEl(el){
+    if(el.type === 'checkbox'){ return el.checked ? '' : 'Please check this box to continue.'; }
+    var v = (el.value || '').trim();
+    var kind = el.getAttribute('data-kind');
+    if(!v){ return el.hasAttribute('data-req') ? 'This field is required.' : ''; }
+    if(kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ return 'Enter a valid email address.'; }
+    if((kind === 'phone' || kind === 'phone-opt') && v.replace(/\D/g, '').length < 10){ return 'Enter a phone number with area code.'; }
+    if(kind === 'dob'){
+      var dt = new Date(v + 'T00:00:00');
+      if(isNaN(dt.getTime()) || dt >= today || dt.getFullYear() < 1990){ return 'Enter a valid date of birth.'; }
+    }
+    return '';
+  }
+  function validateStep(n){
+    var panel = $('step' + n);
+    var ok = true;
+    var firstBad = null;
+    Array.prototype.forEach.call(panel.querySelectorAll('input[type=text],input[type=email],input[type=tel],input[type=date],input[type=checkbox][data-req],textarea,select'), function(el){
+      if(el.readOnly){ return; }
+      var msg = checkEl(el);
+      setErr(el, msg);
+      if(msg){ ok = false; if(!firstBad){ firstBad = el; } }
+    });
+    Array.prototype.forEach.call(panel.querySelectorAll('fieldset[data-radio]'), function(fs){
+      var name = fs.getAttribute('data-radio');
+      var picked = fs.querySelector('input[name="' + name + '"]:checked');
+      var e = fs.querySelector('.err');
+      if(!picked){
+        e.textContent = 'Please choose one.'; e.hidden = false; ok = false;
+        if(!firstBad){ firstBad = fs.querySelector('input'); }
+      } else { e.textContent = ''; e.hidden = true; }
+    });
+    Array.prototype.forEach.call(panel.querySelectorAll('fieldset[data-group]'), function(fs){
+      var name = fs.getAttribute('data-group');
+      var any = fs.querySelector('input[name="' + name + '"]:checked');
+      var e = fs.querySelector('.err');
+      if(!any){
+        e.textContent = 'Choose at least one option.'; e.hidden = false; ok = false;
+        if(!firstBad){ firstBad = fs.querySelector('input'); }
+      } else { e.textContent = ''; e.hidden = true; }
+    });
+    if(firstBad){ firstBad.focus(); }
+    return ok;
+  }
+
+  $('regForm').addEventListener('input', function(ev){ var t = ev.target; if(t && t.closest && fieldOf(t)){ var e = fieldOf(t).querySelector('.err'); if(e && !e.hidden){ e.hidden = true; e.textContent = ''; t.removeAttribute('aria-invalid'); } } });
+  $('regForm').addEventListener('change', function(ev){ var t = ev.target; if(t && t.closest && fieldOf(t)){ var e = fieldOf(t).querySelector('.err'); if(e && !e.hidden){ e.hidden = true; e.textContent = ''; } } });
+
+  function advance(){
+    if(!validateStep(cur)){ return; }
+    if(cur < STEPS){ showStep(cur + 1, true); } else { finish(); }
+  }
+  $('nextBtn').addEventListener('click', advance);
+  $('regForm').addEventListener('submit', function(ev){ ev.preventDefault(); advance(); });
+  $('backBtn').addEventListener('click', function(){ if(cur > 1){ showStep(cur - 1, true); } });
+
+  $('reserveBtn').addEventListener('click', function(){
+    var st = status(selected);
+    if(st.s === 'closed' || st.s === 'full'){ return; }
+    $('done').hidden = true;
+    $('reg').hidden = false;
+    $('regFor').textContent = 'Booking for ' + fmtLong(selected) + ', ' + TIME;
+    var sd = $('sigDate');
+    sd.value = MONTHS[today.getMonth()] + ' ' + today.getDate() + ', ' + today.getFullYear();
+    showStep(1, true);
+  });
+  $('closeReg').addEventListener('click', function(){ $('reg').hidden = true; scrollTo($('book')); });
+
+  function v(id){ var el = $(id); return el ? (el.value || '').trim() : ''; }
+  function radio(name){ var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function checks(name){ return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function(x){ return x.value; }).join(', '); }
+  function line(label, val){ return label + ': ' + (val || 'Not provided'); }
+
+  function finish(){
+    var ref = 'EBC-' + pad(selected.getMonth() + 1) + pad(selected.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var name = v('pFirst') + ' ' + v('pLast');
+    var when = fmtLong(selected) + ', ' + TIME;
+    var parts = [];
+    parts.push('EVERY BOUNCE COUNTS REGISTRATION');
+    parts.push('Reference: ' + ref);
+    parts.push('Session: ' + when + ' at ' + PLACE);
+    parts.push('');
+    parts.push('PARTICIPANT');
+    parts.push(line('Name', name));
+    parts.push(line('Preferred name', v('pPref')));
+    parts.push(line('Date of birth', v('pDob')));
+    parts.push(line('Grade and school', v('pSchool')));
+    parts.push(line('Pronouns', v('pPron')));
+    parts.push(line('Pickleball experience', radio('played')));
+    parts.push('');
+    parts.push('FAMILY');
+    parts.push(line('Parent or guardian', v('gName')));
+    parts.push(line('Relationship', v('gRel')));
+    parts.push(line('Phone', v('gPhone')));
+    parts.push(line('Email', v('gEmail')));
+    parts.push(line('Staying on site', radio('stay')));
+    parts.push(line('Emergency contact', v('eName')));
+    parts.push(line('Emergency phone', v('ePhone')));
+    parts.push('');
+    parts.push('SUPPORT');
+    parts.push(line('Communication', checks('comm')));
+    parts.push(line('Communication notes', v('sComm')));
+    parts.push(line('Sensory sensitivities', v('sSens')));
+    parts.push(line('Overwhelm situations', v('sTrig')));
+    parts.push(line('What helps reset', v('sCalm')));
+    parts.push(line('What helps comfort', v('sComf')));
+    parts.push('');
+    parts.push('MEDICAL');
+    parts.push(line('Allergies', v('mAll')));
+    parts.push(line('Conditions', v('mCon')));
+    parts.push(line('Medications', v('mMed')));
+    parts.push(line('Seizures or precautions', v('mSei')));
+    parts.push(line('Physical limitations', v('mPhy')));
+    parts.push(line('Preferred hospital', v('mHos')));
+    parts.push('');
+    parts.push('CONSENT');
+    parts.push('Permission to participate: Yes');
+    parts.push('Understands student-run, no clinical care: Yes');
+    parts.push('Authorizes emergency treatment: Yes');
+    parts.push(line('Photos and video', radio('photo')));
+    parts.push('Signed (typed): ' + v('sig') + ' on ' + v('sigDate'));
+    var text = parts.join('\n');
+
+    $('doneRef').textContent = ref;
+    $('doneWhen').textContent = when;
+    $('doneName').textContent = name;
+    $('summary').value = text;
+    var subject = 'EBC registration: ' + name + ', ' + fmtShort(selected) + ' (' + ref + ')';
+    $('mailLink').setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text));
+    $('reg').hidden = true;
+    $('done').hidden = false;
+    sendRegistration(subject, text, ref, name, v('gEmail'));
+    var h = $('doneHead');
+    if(h){ h.focus(); }
+    scrollTo($('done'));
+  }
+
+  function sendRegistration(subject, text, ref, name, replyTo){
+    var head = $('sendHead'), body = $('sendBody'), box = $('sendStatus');
+    head.textContent = 'Sending your registration...';
+    body.textContent = 'One moment.';
+    function fail(why){
+      head.textContent = 'We could not send it automatically';
+      body.innerHTML = 'Please email your registration to <b></b> using the buttons below. Your spot is confirmed once we reply.';
+      body.querySelector('b').textContent = EMAIL;
+      if(why){ var d = document.createElement('div'); d.style.cssText='font-size:12px;opacity:.7;margin-top:6px'; d.textContent = 'Reason: ' + why; body.appendChild(d); }
+    }
+    if(!window.fetch){ fail(); return; }
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctrl){ ctrl.abort(); } }, 15000);
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: subject,
+        _replyto: replyTo,
+        _template: 'box',
+        _captcha: 'false',
+        Reference: ref,
+        Teen: name,
+        Registration: text
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        clearTimeout(t);
+        if(res.ok && String(res.j.success) !== 'false'){
+          head.textContent = 'Registration sent to our team';
+          body.textContent = 'We will email you at the address you gave to confirm your spot. Keep your reference number above. A copy of what you entered is below.';
+        } else { fail('service replied ' + (res.j && res.j.message ? res.j.message : 'with an error')); }
+      }).catch(function(e){ clearTimeout(t); fail((e && e.name ? e.name : 'error') + ': ' + (e && e.message ? e.message : 'request blocked')); });
+  }
+
+  function copyFrom(getText, btn, selectEl){
+    var original = btn.textContent;
+    function flash(ok){
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      if(!ok && selectEl){ selectEl.focus(); selectEl.select(); }
+      setTimeout(function(){ btn.textContent = original; }, 1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(getText()).then(function(){ flash(true); }).catch(function(){ flash(false); });
+    } else { flash(false); }
+  }
+  $('copySummary').addEventListener('click', function(){ copyFrom(function(){ return $('summary').value; }, $('copySummary'), $('summary')); });
+  $('copyEmail').addEventListener('click', function(){ copyFrom(function(){ return $('email-text').textContent; }, $('copyEmail'), null); });
+
+  $('again').addEventListener('click', function(){
+    $('regForm').reset();
+    Array.prototype.forEach.call(document.querySelectorAll('.err'), function(e){ e.hidden = true; e.textContent = ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('[aria-invalid]'), function(e){ e.removeAttribute('aria-invalid'); });
+    $('done').hidden = true;
+    scrollTo($('book'));
+  });
+
+  $('capStat').textContent = CAPACITY + ' spots';
+  $('capSub').textContent = 'open every Saturday at 10 AM';
+  renderCal();
+  renderPanel();
+})();
+</script>
